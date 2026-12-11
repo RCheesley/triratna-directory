@@ -1,6 +1,6 @@
 import { VIEW_TRANSITION_INTERRUPTED, describe } from "./errorReporting";
 
-// As reported to Sentry (TRIRATNA-DIRECTORY-3, 7, 8, 9, F and J)
+// As reported to Sentry (TRIRATNA-DIRECTORY-3, 7, 8, 9, F, J and M)
 test.each([
   "Error: InvalidStateError: Transition was aborted because of invalid state. Viewport size changed",
   "Error: AbortError: Transition was skipped. New ViewTransition started",
@@ -8,6 +8,7 @@ test.each([
   "AbortError: Old view transition aborted by new view transition.",
   "TimeoutError: View transition update callback timed out.",
   "AbortError: Skipping view transition because skipTransition() was called.",
+  "AbortError: Skipped ViewTransition due to another transition starting",
 ])("ignores an interrupted view transition: %s", (message) => {
   expect(message).toMatch(VIEW_TRANSITION_INTERRUPTED);
 });

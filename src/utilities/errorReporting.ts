@@ -12,8 +12,9 @@ const dsn = process.env.SENTRY_DSN;
 // - Chrome: "Old view transition aborted by new view transition."
 // - Chrome: "View transition update callback timed out."
 // - Chrome: "Skipping view transition because skipTransition() was called."
+// - Firefox: "Skipped ViewTransition due to another transition starting"
 export const VIEW_TRANSITION_INTERRUPTED =
-  /Transition was (skipped|aborted)|view transition (aborted|update callback timed out)|Skipping view transition/i;
+  /Transition was (skipped|aborted)|view transition (aborted|update callback timed out)|Skipping view transition|Skipped ViewTransition/i;
 
 // Without a DSN (e.g. local development) nothing is sent and reportError is a no-op
 export function initErrorReporting() {
