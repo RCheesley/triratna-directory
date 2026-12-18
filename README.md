@@ -20,7 +20,7 @@ The maps need a Google Maps API key. Copy `.env.example` to `.env` (git ignores 
 cp .env.example .env
 ```
 
-Use your own key or a separate development key, never the live site's, and don't add localhost to the live site's key. Restrict your key to the Maps JavaScript API under "API restrictions", and to `http://localhost:1234/*` under "Website restrictions". The live map's style only works with a key from the live site's Google Cloud project, so with a key from any other project, uncomment `GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID` in `.env`, which shows Google's standard style. Parcel also reads `.env` when building the site, so don't leave the demo map ID set on a machine that builds the live site.
+Use your own key or a separate development key, never the live site's, and don't add localhost to the live site's key. Restrict your key to the Maps JavaScript API under "API restrictions", and to `http://localhost:1234/*` under "Website restrictions". The live map's style only works with a key from the live site's Google Cloud project, so with a key from any other project, uncomment `GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID` in `.env`, which shows Google's standard style. Parcel also reads `.env` when building the site, so build the live site with the live key and without the demo map ID, not from your development `.env`.
 
 To start, run:
 
