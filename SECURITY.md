@@ -18,7 +18,7 @@ Report them privately through GitHub instead:
 
 Only the maintainers can see the report, and you can discuss it with them in private there.
 
-If the **Report a vulnerability** button isn't there, open an issue titled "Request for private security contact" and write nothing else in it. The maintainer will get in touch and close the issue.
+If the **Report a vulnerability** button isn't there, open an issue titled "Request for private security contact" and write nothing else in it. The maintainer will reply in the issue with a private way to contact them, then close it.
 
 ### What to include
 
@@ -52,6 +52,7 @@ In scope:
 Out of scope, so please report these to their owners:
 
 - the Order's single sign-on service itself, and the Order Office's systems
+- the iOS app itself, apart from how it signs in through this site
 - Google Maps, AWS, GitHub and other third-party services
 - problems that need a device that is already compromised, or physical access to someone's device
 
