@@ -4,11 +4,10 @@ import { CSSProperties, RefObject, useEffect, useLayoutEffect, useRef, useState 
 import OrderMemberDot from "../OrderMemberDot/OrderMemberDot";
 
 // The clusterer draws groups with its default renderer: red when a group has more than 10 order
-// members and more than the average group at the current zoom, otherwise blue. The groups are
-// worked out for the whole world, so panning doesn't change their colours but zooming and filtering
-// can. These copy
-// its colours and shape, so the key's examples look like the groups on the map. If the map is
-// given its own renderer, update these and the explanation below to match.
+// members and more than the average group at the current zoom, otherwise blue. The groups are worked
+// out for the whole world, so panning doesn't change their colours but zooming and filtering can.
+// These copy its colours and shape, so the key's examples look like the groups on the map. If the map
+// is given its own renderer, update these and the explanation below to match.
 const SMALLER_GROUP_COLOUR = "#0000ff";
 const BIGGER_GROUP_COLOUR = "#ff0000";
 
@@ -175,13 +174,13 @@ function useSpaceForKey(buttonRef: RefObject<HTMLButtonElement | null>) {
       }
       const measure = () => {
         const mapRect = map.getBoundingClientRect();
-        const height =
-          button.getBoundingClientRect().top - mapRect.top - CONTROL_MARGIN - GAP_BELOW_KEY;
-        const width = mapRect.width - 2 * CONTROL_MARGIN;
+        const height = Math.max(
+          button.getBoundingClientRect().top - mapRect.top - CONTROL_MARGIN - GAP_BELOW_KEY,
+          0,
+        );
+        const width = Math.max(mapRect.width - 2 * CONTROL_MARGIN, 0);
         setSpace((previous) =>
-          previous?.height === height && previous?.width === width
-            ? previous
-            : { height: Math.max(height, 0), width: Math.max(width, 0) },
+          previous?.height === height && previous?.width === width ? previous : { height, width },
         );
       };
       // Google places its controls over the next few frames, so keep measuring until they've settled

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import userEvent from "@testing-library/user-event";
 import MapLegend from "./MapLegend";
@@ -163,6 +163,23 @@ describe("on the map", () => {
     expect(panel.style.maxHeight).toBe(`${BUTTON_TOP - MAP_TOP - 18}px`);
     // A margin of 10 on each side
     expect(panel.style.getPropertyValue("--key-width")).toBe(`${MAP_WIDTH - 20}px`);
+  });
+
+  test("the key's height is never negative on a very short map", () => {
+    jest.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement
+    ) {
+      if (this.classList.contains("gm-style")) return { top: 100, width: MAP_WIDTH } as DOMRect;
+      if (this.textContent?.trim() === "Key") return { top: 105, width: 80 } as DOMRect;
+      return { top: 0, width: 0 } as DOMRect;
+    });
+    render(
+      <div className="gm-style">
+        <MapLegend />
+      </div>
+    );
+    const panel = screen.getByText("What the map shows").closest("[style]") as HTMLElement;
+    expect(panel.style.maxHeight).toBe("0");
   });
 
   test("measuring stops when the key is removed", () => {
