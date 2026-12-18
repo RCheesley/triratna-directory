@@ -14,19 +14,19 @@ npm install
 
 ### Run
 
-To start, run:
-
-```
-npm start
-```
-
-The map needs a Google Maps API key. Copy `.env.example` to `.env` (git ignores `.env`, so your key stays on your machine) and fill in `GOOGLE_MAPS_API_KEY`:
+The maps need a Google Maps API key. Copy `.env.example` to `.env` (git ignores `.env`, so your key stays on your machine) and fill in `GOOGLE_MAPS_API_KEY`:
 
 ```
 cp .env.example .env
 ```
 
-The key needs the Maps JavaScript API enabled, and must allow `http://localhost:1234` if it is restricted by website. The live map's style only works with a key from the live site's Google Cloud project, so `.env.example` sets `GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID`, which works with any key and shows Google's standard style. Restart `npm start` after changing `.env`.
+Use your own key or a separate development key, never the live site's, and don't add localhost to the live site's key. Restrict your key to the Maps JavaScript API under "API restrictions", and to `http://localhost:1234/*` under "Website restrictions". The live map's style only works with a key from the live site's Google Cloud project, so with a key from any other project, uncomment `GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID` in `.env`, which shows Google's standard style. Parcel also reads `.env` when building the site, so don't leave the demo map ID set on a machine that builds the live site.
+
+To start, run:
+
+```
+npm start
+```
 
 The output will include a line that says something like `Server running at http://localhost:1234`. Open that URL in your browser to use.
 
