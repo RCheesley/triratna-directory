@@ -20,6 +20,14 @@ To start, run:
 npm start
 ```
 
+The map needs a Google Maps API key. Copy `.env.example` to `.env` (git ignores `.env`, so your key stays on your machine) and fill in `GOOGLE_MAPS_API_KEY`:
+
+```
+cp .env.example .env
+```
+
+The key needs the Maps JavaScript API enabled, and must allow `http://localhost:1234` if it is restricted by website. The live map's style only works with a key from the live site's Google Cloud project, so `.env.example` sets `GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID`, which works with any key and shows Google's standard style. Restart `npm start` after changing `.env`.
+
 The output will include a line that says something like `Server running at http://localhost:1234`. Open that URL in your browser to use.
 
 You will immediately be redirected to the single sign-on provider which will then redirect you back to the production site. Copy the value of the `jwt` cookie that gets set and manually set that same cookie using your browser's tools on the localhost origin so that you can actually use it locally without continually being redirected to sign in. To stop the redirect happening so that you can set the cookie, you can navigate to http://localhost:1234/?loginError=err.
@@ -32,7 +40,7 @@ To run the lambdas locally:
 
 1. Run `aws login` (see the Scripts Setup instructions below)
 2. Run `npm run api`. This starts a local API at http://localhost:3001 which runs the lambdas in `src/lambdas` using the environment variables of the deployed functions. Changes to a lambda take effect on the next request, without needing a restart.
-3. Add `API_URL=http://localhost:3001` to `.env` and restart `npm start`
+3. Set `API_URL=http://localhost:3001` in `.env` (it is in `.env.example`, commented out) and restart `npm start`
 
 Requests for routes that don't have a lambda in this repo are passed through to the live API. The scheduled refresh can be triggered by hand with `curl -X POST http://localhost:3001/refresh-data`.
 
