@@ -68,4 +68,4 @@ The live site holds real people's personal data, so when looking for problems pl
 
 If you make a good-faith effort to follow this policy, we will treat your research as authorised as far as we are able to, we won't take or support legal action against you, and if anyone else does, we will make it known that you followed this policy. We can't authorise testing of systems we don't run, or make promises on behalf of the Triratna Trust, the Order Office or anyone else.
 
-If your research gave you access to other people's personal data, we may have to tell the Triratna Trust and the Information Commissioner's Office. If we do, we'll let you know.
+If your research gave you access to other people's personal data, we and the Triratna Trust may have to tell the Information Commissioner's Office. If we do, we'll let you know.
