@@ -126,8 +126,8 @@ export default function MapLegend() {
               Tap a group to zoom in. Colours can change as you zoom or filter.
             </p>
             <p className="mt-2 text-xs text-gray-500 split:mt-3">
-              Each person is placed at the middle of their town or neighbourhood, not at their
-              street address. People who haven't agreed to be in the directory aren't shown.
+              Each person is placed at the middle of their town or neighbourhood, not their street
+              address. People who haven't agreed to be in the directory aren't on the map.
             </p>
           </DisclosurePanel>
         </>

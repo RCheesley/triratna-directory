@@ -55,7 +55,7 @@ test("opening the key explains the markers and where people are placed", async (
   expect(screen.getByText(/A group, showing how many are in it/)).toBeVisible();
   expect(screen.getByText(/A bigger group, with over 10 and more than the average group at this zoom/)).toBeVisible();
   expect(screen.getByText(/Colours can change as you zoom or filter/)).toBeVisible();
-  expect(screen.getByText(/not at their street address/)).toBeVisible();
+  expect(screen.getByText(/not their street address/)).toBeVisible();
 });
 
 test("the example groups are described for screen readers by their colour", async () => {
