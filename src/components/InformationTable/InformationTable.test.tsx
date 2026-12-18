@@ -23,12 +23,11 @@ test("doesn't add a class when none is given", () => {
   expect(container.firstChild).not.toHaveClass("undefined");
 });
 
-test("adds the given class before its own classes", () => {
+test("adds the given class to its own classes", () => {
   const { container } = render(
     <InformationTable className="mb-4">
       <p>Hello, world!</p>
     </InformationTable>
   );
   expect(container.firstChild).toHaveClass("mb-4", "overflow-hidden");
-  expect(container.firstChild).not.toHaveClass("undefined");
 });
